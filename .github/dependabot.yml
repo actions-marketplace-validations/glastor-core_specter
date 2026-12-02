@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: oxc_*
+        update-types: [version-update:semver-minor, version-update:semver-major]
+      - dependency-name: toml
+        update-types: [version-update:semver-minor, version-update:semver-major]
     groups:
       oxc:
         patterns:
