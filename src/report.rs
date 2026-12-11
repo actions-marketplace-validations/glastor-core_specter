@@ -307,12 +307,11 @@ pub fn write_sarif_report(report: &SpecterAuditReport, path: &Path) -> Result<()
         .diff
         .findings
         .iter()
+        // Only emit breaking (Major) contract violations to GitHub Code Scanning SARIF.
+        // Non-breaking additions (SPC011 / SPC012) remain in CLI output & PR sticky comments.
+        .filter(|f| matches!(f.impact, SemverImpact::Major))
         .map(|f| {
-            let level = match f.impact {
-                SemverImpact::Major => "error",
-                SemverImpact::Minor => "note",
-                SemverImpact::Patch => "none",
-            };
+            let level = "error";
             serde_json::json!({
                 "ruleId": f.code.rule_id(),
                 "level": level,
